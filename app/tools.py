@@ -122,6 +122,7 @@ def prepare_email(to, category, priority, request):
             continue
         cleaned_lines.append(line)
     body = "\n".join(cleaned_lines).strip()
+    body = body.replace("[Your Name]", "").strip()
     print("GENERATED EMAIL BODY:", repr(body))
     subject = f"{priority} Priority - {category} Request"
 
