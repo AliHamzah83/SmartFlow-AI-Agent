@@ -29,13 +29,20 @@ if st.session_state.result:
 
             st.write("**To:**", draft["to"])
             st.write("**Subject:**", draft["subject"])
-            st.text_area("Email Body", draft["body"], height=180)
-
+            #st.text_area("Email Body", draft["body"], height=180)
+            edited_body = st.text_area(
+                "Email Body",
+                value=draft["body"],
+                height=180
+                        )
             col1, col2 = st.columns(2)
 
             with col1:
                 if st.button("✅ Approve & Send"):
-                     status = send_email(draft, True)
+                     #status = send_email(draft, True)
+                     updated_draft = draft.copy()
+                     updated_draft["body"] = edited_body
+                     status = send_email(updated_draft, True)
                      st.success(status)
                      st.session_state.result = None
 
