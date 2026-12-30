@@ -1,7 +1,8 @@
 # SmartFlow AI Agent
 
 An AI-powered request classification and email routing assistant.
-
+## Demo Screenshot
+![SmartFlow AI Demo](Screenshot%202026-12-27%20204019.png)
 ## Overview
 SmartFlow AI allows employees to submit workplace requests
 through a conversational interface.
