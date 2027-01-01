@@ -1,6 +1,7 @@
 from ollama import chat
 from app.classifier import classify_request
 from app.tools import prepare_email
+from app.authorization import authorize_route
 from app.scope_checker import check_scope
 DEPARTMENTS = {
     "IT": "it@company.com",
@@ -44,6 +45,16 @@ def process_request(text: str):
 
     priority = result.get("priority", "Medium")
     email = DEPARTMENTS[category]
+# Authorization check (temporary test role)
+    if not authorize_route("employee", category):
+        return {
+            "category": category,
+            "priority": priority,
+            "department_email": None,
+            "action": "authorization_denied",
+            "status": "Route requires authorization",
+            "email_draft": None
+        }
 
     def create_draft() -> dict:
         """Prepare an email draft for the classified request."""
