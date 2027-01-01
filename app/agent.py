@@ -22,8 +22,7 @@ def process_requestV1(text: str):
     email = DEPARTMENTS[category]
     email_draft = prepare_email(
     email, category,result.get("priority", "Medium"),
-    text
-)
+    text)
     # Step 3: Prepare action
     return {
         "category": category,
